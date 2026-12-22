@@ -1,0 +1,908 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SpotifyLauncher.ViewModels"
+        xmlns:views="using:SpotifyLauncher.Views"
+        x:Class="SpotifyLauncher.Views.MainWindow"
+        Title="Spotify Launcher"
+        Width="1180" Height="780" MinWidth="1040" MinHeight="700"
+        Background="#07080B" FontSize="14"
+        FontFamily="Segoe UI Variable Display, Segoe UI, Inter, Arial"
+        Icon="avares://SpotifyLauncher/Assets/logo.png"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.DataTemplates>
+    <!-- verification report rows -->
+    <DataTemplate DataType="vm:ReportContent">
+      <ItemsControl ItemsSource="{Binding Rows}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Grid ColumnDefinitions="32,*" Margin="0,5">
+              <views:IconView Data="{Binding Icon}" Fill="{Binding IconBrush}" Width="20" Height="20"
+                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0" />
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                <TextBlock Text="{Binding Detail}" Foreground="#BDBDBD" FontSize="13" TextWrapping="Wrap" />
+              </StackPanel>
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </DataTemplate>
+
+    <!-- full log -->
+    <DataTemplate DataType="vm:TextContent">
+      <Border Background="#0D0D0D" CornerRadius="8" Padding="10">
+        <SelectableTextBlock Text="{Binding Text}" FontFamily="Cascadia Mono, Consolas, Courier New" FontSize="12"
+                             TextWrapping="Wrap" Foreground="#CFCFCF" />
+      </Border>
+    </DataTemplate>
+
+    <!-- ================================================================ HOME -->
+    <DataTemplate DataType="vm:HomePageVM">
+      <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <Grid Classes="e1" ColumnDefinitions="*,Auto" Margin="0,2,0,16">
+          <StackPanel>
+            <TextBlock Text="{Binding Main.Greeting}" FontSize="40" FontWeight="Bold">
+              <TextBlock.Foreground>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                  <GradientStop Color="#FFFFFF" Offset="0" />
+                  <GradientStop Color="#C4F7D8" Offset="1" />
+                </LinearGradientBrush>
+              </TextBlock.Foreground>
+            </TextBlock>
+            <TextBlock Text="{Binding Main.Subline}" FontSize="15" Foreground="#A4ADBB" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,6,0,0" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top" Margin="0,14,0,0">
+            <Border Classes="glass" CornerRadius="14" Padding="12,5" IsVisible="{Binding Main.HasSpotifyChip}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Ellipse Width="8" Height="8" Fill="{Binding Main.SpotifyChipDot}" VerticalAlignment="Center" />
+                <TextBlock FontSize="12" FontWeight="SemiBold"><Run Text="Spotify " Foreground="#A4ADBB" /><Run Text="{Binding Main.SpotifyVer}" Foreground="#FFFFFF" /></TextBlock>
+              </StackPanel>
+            </Border>
+            <Border Classes="glass" CornerRadius="14" Padding="12,5" IsVisible="{Binding Main.HasCliChip}">
+              <TextBlock FontSize="12" FontWeight="SemiBold"><Run Text="Spicetify " Foreground="#A4ADBB" /><Run Text="{Binding Main.CliVer}" Foreground="#1ED760" /></TextBlock>
+            </Border>
+          </StackPanel>
+        </Grid>
+
+        <ItemsControl Grid.Row="1" Classes="e2" ItemsSource="{Binding Main.Notices}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="glass" CornerRadius="16" Height="50" Margin="0,0,0,8" Padding="0,0,12,0">
+                <Grid ColumnDefinitions="4,*,Auto">
+                  <Border Width="3" Margin="1,10,0,10" CornerRadius="2" Background="{Binding AccentBrush}" HorizontalAlignment="Left" />
+                  <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="13" Margin="20,0,12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <Button Classes="p pill small green" Grid.Column="2" Content="{Binding Action}" Command="{Binding Command}"
+                          IsVisible="{Binding HasAction}" VerticalAlignment="Center" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- the two launch cards -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,20,*" MinHeight="150">
+
+          <Grid Classes="e3" Grid.Column="0">
+            <Button Classes="p poster" Command="{Binding Main.LaunchSpiceCommand}" Opacity="{Binding Main.SpiceOpacity}">
+              <Grid>
+                <Border CornerRadius="22" ClipToBounds="True" BorderBrush="#2AFFFFFF" BorderThickness="1" BoxShadow="0 12 34 0 #70000000">
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                      <GradientStop Color="#0EBA8C" Offset="0" />
+                      <GradientStop Color="#128278" Offset="0.5" />
+                      <GradientStop Color="#4032CC" Offset="1" />
+                    </LinearGradientBrush>
+                  </Border.Background>
+                  <Grid>
+                    <Ellipse Width="260" Height="260" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-120,-60,0">
+                      <Ellipse.Fill>
+                        <RadialGradientBrush>
+                          <GradientStop Color="#58FFFFFF" Offset="0" />
+                          <GradientStop Color="#00FFFFFF" Offset="1" />
+                        </RadialGradientBrush>
+                      </Ellipse.Fill>
+                    </Ellipse>
+                    <views:IconView Data="{x:Static vm:Icons.Sparkle}" Fill="#FFFFFF" Classes.tw1="{Binding Main.AmbientOn}" Opacity="0.95" Width="78" Height="78" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,26,150,0" />
+                    <views:IconView Data="{x:Static vm:Icons.Sparkle}" Fill="#FFFFFF" Classes.tw2="{Binding Main.AmbientOn}" Opacity="0.7" Width="26" Height="26" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,22,90,0" />
+                    <views:IconView Data="{x:Static vm:Icons.Sparkle}" Fill="#FFFFFF" Classes.tw3="{Binding Main.AmbientOn}" Opacity="0.5" Width="18" Height="18" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="150,70,0,0" />
+                    <Border Classes="sheen" Width="150" HorizontalAlignment="Left" Opacity="0" IsHitTestVisible="False">
+                      <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                          <GradientStop Color="#00FFFFFF" Offset="0" />
+                          <GradientStop Color="#30FFFFFF" Offset="0.5" />
+                          <GradientStop Color="#00FFFFFF" Offset="1" />
+                        </LinearGradientBrush>
+                      </Border.Background>
+                    </Border>
+                    <Border>
+                      <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                          <GradientStop Color="#00000000" Offset="0.3" />
+                          <GradientStop Color="#B3000000" Offset="1" />
+                        </LinearGradientBrush>
+                      </Border.Background>
+                    </Border>
+                  </Grid>
+                </Border>
+                <Border Background="#66000000" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="13" Padding="12,4,14,4" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,18,0,0"
+                        IsVisible="{Binding Main.SpiceBadgeVisible}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Ellipse Width="8" Height="8" Fill="{Binding Main.SpiceBadgeBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Main.SpiceBadge}" FontSize="12" FontWeight="SemiBold" />
+                  </StackPanel>
+                </Border>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="24,0,120,24">
+                  <TextBlock Text="Spicetify" FontSize="26" FontWeight="Bold" />
+                  <TextBlock Text="Your themes, extensions and apps. Set up and repaired automatically." FontSize="13" Foreground="#D5DAE3" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="2" Margin="0,4,0,0" />
+                </StackPanel>
+                <Grid HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,26,26" Width="52" Height="52">
+                  <Ellipse Width="110" Height="110" Classes.pulse="{Binding Main.SpiceRunning}" IsHitTestVisible="False">
+                    <Ellipse.Fill>
+                      <RadialGradientBrush>
+                        <GradientStop Color="#661ED760" Offset="0" />
+                        <GradientStop Color="#001ED760" Offset="1" />
+                      </RadialGradientBrush>
+                    </Ellipse.Fill>
+                  </Ellipse>
+                  <Border Width="52" Height="52" CornerRadius="26" BoxShadow="0 6 22 0 #801ED760">
+                    <Border.Background>
+                      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#52F08F" Offset="0" />
+                        <GradientStop Color="#1ED760" Offset="0.55" />
+                        <GradientStop Color="#12B24D" Offset="1" />
+                      </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                      <Canvas Width="52" Height="52" IsVisible="{Binding Main.SpiceIdle}">
+                        <Path Canvas.Left="19.8" Canvas.Top="16.6" Data="M1,1 L1,17.8 L16.6,9.4 Z" Fill="#000000" Stroke="#000000" StrokeThickness="2" StrokeJoin="Round" />
+                      </Canvas>
+                      <Path IsVisible="{Binding Main.SpiceRunning}" Data="M14,2 A12,12 0 0 1 26,14" Stroke="#000000" StrokeThickness="3" StrokeLineCap="Round"
+                            Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            RenderTransform="{Binding Main.Spin}" RenderTransformOrigin="50%,50%" />
+                    </Grid>
+                  </Border>
+                  <Arc IsVisible="{Binding Main.SpiceRunning}" Width="70" Height="70" StartAngle="-90" SweepAngle="{Binding Main.RingSweep}"
+                       Stroke="#52F08F" StrokeThickness="4" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+                </Grid>
+              </Grid>
+            </Button>
+          </Grid>
+
+          <Grid Classes="e4" Grid.Column="2">
+            <Button Classes="p poster" Command="{Binding Main.LaunchPlainCommand}" Opacity="{Binding Main.PlainOpacity}">
+              <Grid>
+                <Border CornerRadius="22" ClipToBounds="True" BorderBrush="#2AFFFFFF" BorderThickness="1" BoxShadow="0 12 34 0 #70000000">
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                      <GradientStop Color="#3A4052" Offset="0" />
+                      <GradientStop Color="#1E212A" Offset="0.5" />
+                      <GradientStop Color="#0E0F13" Offset="1" />
+                    </LinearGradientBrush>
+                  </Border.Background>
+                  <Grid>
+                    <Ellipse Width="300" Height="300" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-150,-80,0">
+                      <Ellipse.Fill>
+                        <RadialGradientBrush>
+                          <GradientStop Color="#26FFFFFF" Offset="0" />
+                          <GradientStop Color="#00FFFFFF" Offset="1" />
+                        </RadialGradientBrush>
+                      </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse Classes.wave1="{Binding Main.AmbientOn}" Width="240" Height="240" Stroke="#70FFFFFF" StrokeThickness="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="40,0,0,20" IsHitTestVisible="False" />
+                    <Ellipse Classes.wave2="{Binding Main.AmbientOn}" Width="240" Height="240" Stroke="#70FFFFFF" StrokeThickness="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="40,0,0,20" IsHitTestVisible="False" />
+                    <Ellipse Classes.wave3="{Binding Main.AmbientOn}" Width="240" Height="240" Stroke="#70FFFFFF" StrokeThickness="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="40,0,0,20" IsHitTestVisible="False" />
+                    <Border Classes="sheen" Width="150" HorizontalAlignment="Left" Opacity="0" IsHitTestVisible="False">
+                      <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                          <GradientStop Color="#00FFFFFF" Offset="0" />
+                          <GradientStop Color="#30FFFFFF" Offset="0.5" />
+                          <GradientStop Color="#00FFFFFF" Offset="1" />
+                        </LinearGradientBrush>
+                      </Border.Background>
+                    </Border>
+                    <Border>
+                      <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                          <GradientStop Color="#00000000" Offset="0.3" />
+                          <GradientStop Color="#B3000000" Offset="1" />
+                        </LinearGradientBrush>
+                      </Border.Background>
+                    </Border>
+                  </Grid>
+                </Border>
+                <Border Background="#66000000" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="13" Padding="12,4,14,4" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,18,0,0"
+                        IsVisible="{Binding Main.PlainBadgeVisible}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Ellipse Width="8" Height="8" Fill="{Binding Main.PlainBadgeBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Main.PlainBadge}" FontSize="12" FontWeight="SemiBold" />
+                  </StackPanel>
+                </Border>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="24,0,120,24">
+                  <TextBlock Text="Spotify" FontSize="26" FontWeight="Bold" />
+                  <TextBlock Text="Plain Spotify with no mods. Spicetify is switched off first." FontSize="13" Foreground="#D5DAE3" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="2" Margin="0,4,0,0" />
+                </StackPanel>
+                <Grid HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,26,26" Width="52" Height="52">
+                  <Border Width="52" Height="52" CornerRadius="26" Background="#F2F5FA" BoxShadow="0 6 22 0 #60FFFFFF">
+                    <Grid>
+                      <Canvas Width="52" Height="52" IsVisible="{Binding Main.PlainIdle}">
+                        <Path Canvas.Left="19.8" Canvas.Top="16.6" Data="M1,1 L1,17.8 L16.6,9.4 Z" Fill="#000000" Stroke="#000000" StrokeThickness="2" StrokeJoin="Round" />
+                      </Canvas>
+                      <Path IsVisible="{Binding Main.PlainRunning}" Data="M14,2 A12,12 0 0 1 26,14" Stroke="#000000" StrokeThickness="3" StrokeLineCap="Round"
+                            Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            RenderTransform="{Binding Main.Spin}" RenderTransformOrigin="50%,50%" />
+                    </Grid>
+                  </Border>
+                  <Arc IsVisible="{Binding Main.PlainRunning}" Width="70" Height="70" StartAngle="-90" SweepAngle="{Binding Main.RingSweep}"
+                       Stroke="#FFFFFF" StrokeThickness="4" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+                </Grid>
+              </Grid>
+            </Button>
+          </Grid>
+        </Grid>
+
+        <!-- health / live task + quick actions -->
+        <Grid Grid.Row="3" ColumnDefinitions="1.35*,20,*" Height="232" Margin="0,18,0,0">
+
+          <Grid Classes="e5">
+            <Border Classes="glass" Padding="22,14" IsVisible="{Binding Main.NotBusyFlag}">
+              <Grid ColumnDefinitions="Auto,*">
+                <Grid Width="96" Height="96" Margin="0,0,24,0" VerticalAlignment="Center">
+                  <Ellipse Width="96" Height="96" Fill="#0AFFFFFF" Stroke="#18FFFFFF" StrokeThickness="8" />
+                  <Arc Width="96" Height="96" StartAngle="-90" SweepAngle="{Binding Main.HealthSweep}" Stroke="{Binding Main.HealthBrush}" StrokeThickness="8" StrokeLineCap="Round">
+                    <Arc.Transitions>
+                      <Transitions>
+                        <DoubleTransition Property="SweepAngle" Duration="0:0:0.9" Easing="CubicEaseOut" />
+                      </Transitions>
+                    </Arc.Transitions>
+                  </Arc>
+                  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Main.HealthCount}" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" />
+                    <TextBlock Text="passing" FontSize="11" Foreground="#A4ADBB" HorizontalAlignment="Center" />
+                  </StackPanel>
+                </Grid>
+                <Grid Grid.Column="1" RowDefinitions="Auto,Auto" VerticalAlignment="Center">
+                  <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,8">
+                    <TextBlock Text="Health" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                    <Border Grid.Column="1" Background="{Binding Main.HealthBg}" CornerRadius="13" Padding="12,0" Height="26" VerticalAlignment="Center" Margin="0,0,8,0">
+                      <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                        <Ellipse Width="8" Height="8" Fill="{Binding Main.HealthBrush}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Main.HealthSummary}" FontSize="12" FontWeight="SemiBold" Foreground="{Binding Main.HealthBrush}" />
+                      </StackPanel>
+                    </Border>
+                    <Button Classes="p icon" Grid.Column="2" Width="30" Height="30" CornerRadius="15" VerticalAlignment="Center" Command="{Binding Main.RefreshCommand}" ToolTip.Tip="Re-check now">
+                      <views:IconView Data="{x:Static vm:Icons.Refresh}" Width="16" Height="16" />
+                    </Button>
+                  </Grid>
+                  <Grid Grid.Row="1">
+                    <StackPanel IsVisible="{Binding Main.IsLoading}" Margin="0,6,0,0" Spacing="12">
+                      <Border Classes="skeleton" Height="14" Width="260" HorizontalAlignment="Left" />
+                      <Border Classes="skeleton" Height="14" Width="200" HorizontalAlignment="Left" />
+                      <Border Classes="skeleton" Height="14" Width="240" HorizontalAlignment="Left" />
+                      <Border Classes="skeleton" Height="14" Width="180" HorizontalAlignment="Left" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding Main.Checks}" IsVisible="{Binding Main.IsLoaded}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Grid ColumnDefinitions="26,Auto,*" Height="28">
+                            <Grid Width="26" HorizontalAlignment="Left">
+                              <Ellipse Width="16" Height="16" Fill="{Binding GlowBrush}" />
+                              <Ellipse Width="9" Height="9" Fill="{Binding DotBrush}" />
+                            </Grid>
+                            <TextBlock Grid.Column="1" Text="{Binding Label}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{Binding Detail}" Foreground="{Binding DetailBrush}" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" Margin="16,0,0,0" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </Grid>
+                </Grid>
+              </Grid>
+            </Border>
+
+            <Border Classes="glass" BorderBrush="#4D1ED760" Padding="22,16" IsVisible="{Binding Main.IsBusy}">
+              <StackPanel>
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{Binding Main.PlayerTitle}" FontSize="18" FontWeight="Bold" />
+                  <TextBlock Grid.Column="1" Text="{Binding Main.Elapsed}" Foreground="#A4ADBB" FontWeight="SemiBold" />
+                </Grid>
+                <TextBlock Text="{Binding Main.PlayerSub}" Foreground="#A4ADBB" FontSize="13" Margin="0,2,0,12" TextTrimming="CharacterEllipsis" />
+                <ProgressBar Classes="pb" Minimum="0" Maximum="100" Value="{Binding Main.ProgressShown}" IsIndeterminate="{Binding Main.IsIndeterminate}" Height="6" MinHeight="6" CornerRadius="3" />
+                <ItemsControl ItemsSource="{Binding Main.RecentLogs}" Margin="0,14,0,0">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Classes="e1" Text="{Binding Message}" Foreground="{Binding Brush}" FontFamily="Cascadia Mono, Consolas, Courier New" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,1" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <Border Classes="glass e6" Grid.Column="2" Padding="17,16,17,12">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock Text="Quick actions" FontSize="16" FontWeight="Bold" Margin="5,0,0,6" />
+              <ItemsControl Grid.Row="1" ItemsSource="{Binding Main.QuickActions}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid Columns="2" Rows="2" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="p qa" Command="{Binding Command}">
+                      <Grid ColumnDefinitions="Auto,*">
+                        <Border Width="34" Height="34" CornerRadius="17" Background="{Binding AccentSoft}" VerticalAlignment="Center">
+                          <views:IconView Data="{Binding Icon}" Fill="{Binding Accent}" Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13" />
+                          <TextBlock Text="{Binding Subtitle}" Foreground="#A4ADBB" FontSize="11" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                      </Grid>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+          </Border>
+        </Grid>
+      </Grid>
+    </DataTemplate>
+
+    <!-- ================================================================ ACTIVITY -->
+    <DataTemplate DataType="vm:ActivityPageVM">
+      <Grid RowDefinitions="Auto,*">
+        <Grid Classes="e1" ColumnDefinitions="*,Auto" Margin="0,2,0,16">
+          <StackPanel>
+            <TextBlock Text="Activity" FontSize="32" FontWeight="Bold" />
+            <TextBlock Text="A live feed of what the launcher is doing. Select text to copy it." FontSize="13" Foreground="#A4ADBB" Margin="0,4,0,0" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Top" Margin="0,6,0,0">
+            <Button Classes="p pill outline" Content="Copy" Command="{Binding Main.CopyLogCommand}" />
+            <Button Classes="p pill outline" Content="Clear" Command="{Binding Main.ClearLogCommand}" />
+            <Button Classes="p pill outline" Content="Full log" Command="{Binding Main.FullLogCommand}" />
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" Classes="glass e2" Background="#57000000">
+          <ScrollViewer Name="LogScroll" VerticalScrollBarVisibility="Auto" Padding="0,10,0,22">
+            <Grid>
+              <TextBlock Text="Nothing yet. Launch something and its progress will show up here." Foreground="#667084" FontSize="13" Margin="20,12"
+                         IsVisible="{Binding !Main.HasLogLines}" />
+              <ItemsControl ItemsSource="{Binding Main.Logs}" Margin="18,0,18,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Grid Classes="logline" ColumnDefinitions="Auto,*" Margin="0,1">
+                      <TextBlock Text="{Binding Time}" Foreground="#566072" FontFamily="Cascadia Mono, Consolas, Courier New" FontSize="12" Margin="0,0,14,0" />
+                      <SelectableTextBlock Grid.Column="1" Text="{Binding Message}" Foreground="{Binding Brush}" FontWeight="{Binding Weight}"
+                                           FontFamily="Cascadia Mono, Consolas, Courier New" FontSize="12" TextWrapping="Wrap" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </DataTemplate>
+
+    <!-- ================================================================ SETTINGS -->
+    <DataTemplate DataType="vm:SettingsPageVM">
+      <Grid RowDefinitions="Auto,*">
+        <StackPanel Classes="e1" Margin="0,2,0,16">
+          <TextBlock Text="Settings" FontSize="32" FontWeight="Bold" />
+          <TextBlock Text="Changes are saved as soon as you make them." FontSize="13" Foreground="#A4ADBB" Margin="0,4,0,0" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <ScrollViewer.OpacityMask>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+              <GradientStop Color="#00000000" Offset="0" />
+              <GradientStop Color="#FF000000" Offset="0.04" />
+              <GradientStop Color="#FF000000" Offset="0.94" />
+              <GradientStop Color="#00000000" Offset="1" />
+            </LinearGradientBrush>
+          </ScrollViewer.OpacityMask>
+          <StackPanel Spacing="22" Margin="0,8,10,24" DataContext="{Binding Main.Settings}">
+          <StackPanel Classes="e2">
+            <TextBlock Text="LAUNCHING" Foreground="#A4ADBB" FontWeight="SemiBold" FontSize="12" Margin="10,0,0,8" />
+            <Border Classes="glass" Padding="24,4">
+              <StackPanel>
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Hide the window after launching" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Spotify keeps running. The launcher goes to the tray (or quits, if tray mode is off) once Spicetify is confirmed working." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding CloseAfter, Mode=TwoWay}" />
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Ask before restarting Spotify" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Turn this off to restart Spotify without asking when a launch or repair needs it." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding AskRestart, Mode=TwoWay}" />
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Watch Spotify after launch" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="How long the launcher keeps an eye out for Spotify updating itself and wiping Spicetify, and fixes it if it does." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="480" Margin="0,2,0,0" />
+              </StackPanel>
+              <ItemsControl Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding Monitor.Items}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="p seg" Classes.on="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding Command}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <StackPanel Margin="0,14,0,14">
+              <TextBlock Text="Extra Spotify launch flags" FontWeight="SemiBold" FontSize="14" />
+              <TextBlock Text="Optional. Separate flags with spaces, for example --disable-gpu if Spotify opens a blank window." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,10" />
+              <Grid ColumnDefinitions="*,10,Auto">
+                <TextBox Classes="field" Text="{Binding LaunchFlags, Mode=TwoWay}" Watermark="No extra flags" />
+                <Button Classes="p pill small outline" Grid.Column="2" Content="Save" Command="{Binding SaveFlagsCommand}" VerticalAlignment="Center" />
+              </Grid>
+              <TextBlock Text="{Binding FlagsStatus}" IsVisible="{Binding HasFlagsStatus}" Foreground="{Binding FlagsBrush}" FontSize="12" TextWrapping="Wrap" Margin="2,8,0,0" />
+            </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+                    <StackPanel Classes="e3">
+            <TextBlock Text="STARTUP &amp; TRAY" Foreground="#A4ADBB" FontWeight="SemiBold" FontSize="12" Margin="10,0,0,8" />
+            <Border Classes="glass" Padding="24,4">
+              <StackPanel>
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Start with Windows" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Starts the launcher hidden in the system tray when you sign in, so scheduled backups and update checks keep running." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding StartAtSignIn, Mode=TwoWay}" />
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64" IsEnabled="{Binding StartAtSignIn}">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Launch Spicetify when I sign in" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Also opens Spotify with Spicetify as soon as the launcher starts. Needs Start with Windows." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding LaunchAtSignIn, Mode=TwoWay}" />
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Keep running in the tray when I close the window" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Closing the window hides the launcher instead of quitting. Use Quit in the sidebar or the tray menu to exit." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding CloseToTray, Mode=TwoWay}" />
+            </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <StackPanel Classes="e4">
+            <TextBlock Text="REPAIR &amp; UPDATES" Foreground="#A4ADBB" FontWeight="SemiBold" FontSize="12" Margin="10,0,0,8" />
+            <Border Classes="glass" Padding="24,4">
+              <StackPanel>
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Repair automatically" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Fix Spicetify without asking when Spotify updates or files go missing." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding AutoRepair, Mode=TwoWay}" />
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Keep Spicetify up to date" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Updates before launching. If the new version doesn't work here, the launcher goes back and skips it." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding AutoUpdate, Mode=TwoWay}" />
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Check for Spicetify updates" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="How often the launcher looks for a new release. Never means only when you press Update." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="480" Margin="0,2,0,0" />
+              </StackPanel>
+              <ItemsControl Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding UpdateCheck.Items}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="p seg" Classes.on="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding Command}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Pause Spotify's own updates" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Keeps Spotify on its current version so a surprise update can't undo Spicetify. Turn it off when you want to update." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding BlockUpdates, Mode=TwoWay}" />
+            </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <StackPanel Classes="e5">
+            <TextBlock Text="BACKUPS" Foreground="#A4ADBB" FontWeight="SemiBold" FontSize="12" Margin="10,0,0,8" />
+            <Border Classes="glass" Padding="24,4">
+              <StackPanel>
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Automatic safety backups" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Saves your themes and config before risky steps, and on a schedule." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding AutoBackup, Mode=TwoWay}" />
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Back up every" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="How often a scheduled backup is made. It runs while the launcher is open, including in the tray." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="480" Margin="0,2,0,0" />
+              </StackPanel>
+              <ItemsControl Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding BackupEvery.Items}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="p seg" Classes.on="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding Command}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Automatic backups to keep" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Older automatic backups are deleted. Backups you make yourself are never deleted." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="480" Margin="0,2,0,0" />
+              </StackPanel>
+              <ItemsControl Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding KeepBackups.Items}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="p seg" Classes.on="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding Command}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+            <Border Height="1" Background="#12FFFFFF" />
+            <StackPanel Margin="0,14,0,14">
+              <TextBlock Text="Backup folder" FontWeight="SemiBold" FontSize="14" />
+              <TextBlock Text="Where your backups are saved." Foreground="#A4ADBB" FontSize="12" Margin="0,2,0,10" />
+              <Grid ColumnDefinitions="*,10,Auto,8,Auto">
+                <Border Background="#14FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="10" Padding="12,8">
+                  <TextBlock Text="{Binding BackupFolder}" FontFamily="Cascadia Mono, Consolas, Courier New" FontSize="12" Foreground="#D0D0D0" TextTrimming="CharacterEllipsis" />
+                </Border>
+                <Button Classes="p pill small" Grid.Column="2" Content="Default" Foreground="#FFFFFF" Command="{Binding ResetFolderCommand}" VerticalAlignment="Center" />
+                <Button Classes="p pill small outline" Grid.Column="4" Content="Change..." Command="{Binding ChangeFolderCommand}" VerticalAlignment="Center" />
+              </Grid>
+            </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <StackPanel Classes="e6">
+            <TextBlock Text="APPEARANCE" Foreground="#A4ADBB" FontWeight="SemiBold" FontSize="12" Margin="10,0,0,8" />
+            <Border Classes="glass" Padding="24,4">
+              <StackPanel>
+            <Grid ColumnDefinitions="*,Auto" MinHeight="64">
+              <StackPanel VerticalAlignment="Center" Margin="0,10,24,10">
+                <TextBlock Text="Calm mode" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Keeps the background still and stops the glowing and drifting animations." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="560" Margin="0,2,0,0" />
+              </StackPanel>
+              <ToggleButton Classes="switch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding CalmMode, Mode=TwoWay}" />
+            </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <StackPanel Classes="e6">
+            <TextBlock Text="MAINTENANCE" Foreground="#A4ADBB" FontWeight="SemiBold" FontSize="12" Margin="10,0,0,8" />
+            <Border Classes="glass" Padding="24,18,24,10">
+              <StackPanel>
+                <WrapPanel>
+                  <Button Classes="p pill small outline" Content="Reinstall Spicetify" Margin="0,0,8,8" Command="{Binding ReinstallCliCommand}" />
+                  <Button Classes="p pill small outline" Content="Reinstall Spotify" Margin="0,0,8,8" Command="{Binding ReinstallSpotifyCommand}" />
+                  <Button Classes="p pill small outline" Content="Export diagnostics" Margin="0,0,8,8" Command="{Binding ExportDiagnosticsCommand}" />
+                  <Button Classes="p pill small outline" Content="Open Spicetify folder" Margin="0,0,8,8" Command="{Binding OpenFolderCommand}" />
+                  <Button Classes="p pill small outline" Content="View log" Margin="0,0,8,8" Command="{Binding ViewLogCommand}" />
+                </WrapPanel>
+                <Border Height="1" Background="#12FFFFFF" Margin="0,6,0,12" />
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Reset all settings" FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock Text="Puts every option on this page back to its default. Backups and your Spicetify setup are not touched." Foreground="#A4ADBB" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Left" MaxWidth="520" Margin="0,2,0,0" />
+                  </StackPanel>
+                  <Button Classes="p pill small outline" Grid.Column="1" Content="Reset" Command="{Binding ResetAllCommand}" VerticalAlignment="Center" />
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+            <TextBlock Text="{Binding Main.AboutText}" Foreground="#8E98A8" FontSize="12" HorizontalAlignment="Center" Margin="0,2,0,6" />
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </DataTemplate>
+
+    <!-- ================================================================ BACKUPS -->
+    <DataTemplate DataType="vm:BackupsPageVM">
+      <Grid RowDefinitions="Auto,*">
+        <Grid Classes="e1" ColumnDefinitions="*,Auto" Margin="0,2,0,16">
+          <StackPanel>
+            <TextBlock Text="Backups" FontSize="32" FontWeight="Bold" />
+            <TextBlock Text="{Binding Main.BackupsDesc}" FontSize="13" Foreground="#A4ADBB" TextTrimming="CharacterEllipsis" Margin="0,4,16,0" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Top" Margin="0,6,0,0">
+            <Button Classes="p pill outline" Content="Open folder" Command="{Binding Main.OpenBackupsCommand}" />
+            <Button Classes="p pill outline" Content="Import..." Command="{Binding Main.ImportBackupCommand}" />
+            <Button Classes="p pill green" Content="Create backup" Command="{Binding Main.CreateBackupCommand}" />
+          </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+          <StackPanel IsVisible="{Binding Main.NoBackups}" Margin="0,40,0,0" HorizontalAlignment="Center">
+            <views:IconView Data="{x:Static vm:Icons.Zip}" Fill="#1ED760" Width="40" Height="40" HorizontalAlignment="Center" />
+            <TextBlock Text="No backups yet" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,14,0,0" />
+            <TextBlock Text="Create one and it will show up here." Foreground="#A4ADBB" FontSize="13" HorizontalAlignment="Center" Margin="0,4,0,0" />
+          </StackPanel>
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ScrollViewer.OpacityMask>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+              <GradientStop Color="#00000000" Offset="0" />
+              <GradientStop Color="#FF000000" Offset="0.04" />
+              <GradientStop Color="#FF000000" Offset="0.94" />
+              <GradientStop Color="#00000000" Offset="1" />
+            </LinearGradientBrush>
+          </ScrollViewer.OpacityMask>
+            <ItemsControl ItemsSource="{Binding Main.BackupItems}" Margin="0,6,0,14">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Classes="glass e2" CornerRadius="18" Height="68" Margin="0,0,10,8">
+                    <Grid ColumnDefinitions="64,*,Auto,Auto">
+                      <Border Width="42" Height="42" CornerRadius="21" Background="#1AFFFFFF" HorizontalAlignment="Center">
+                        <views:IconView Data="{x:Static vm:Icons.Zip}" Fill="{Binding IconBrush}" Width="21" Height="21" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Border>
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding When}" FontWeight="SemiBold" FontSize="15" />
+                        <TextBlock Text="{Binding Detail}" Foreground="#A4ADBB" FontSize="12" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                      <Border Grid.Column="2" Background="{Binding TagBackground}" CornerRadius="11" Padding="10,3" VerticalAlignment="Center" Margin="8,0,10,0">
+                        <TextBlock Text="{Binding KindTag}" Foreground="{Binding TagForeground}" FontSize="11" FontWeight="SemiBold" />
+                      </Border>
+                      <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <Button Classes="p icon sm" Command="{Binding RestoreCommand}" ToolTip.Tip="Restore this backup (hold Shift to skip the confirmation)">
+                          <views:IconView Data="{x:Static vm:Icons.History}" Width="18" Height="18" />
+                        </Button>
+                        <Button Classes="p icon sm" Command="{Binding RevealCommand}" ToolTip.Tip="Show in folder">
+                          <views:IconView Data="{x:Static vm:Icons.Folder}" Width="18" Height="18" />
+                        </Button>
+                        <Button Classes="p icon sm" Command="{Binding DeleteCommand}" ToolTip.Tip="Delete (hold Shift to skip the confirmation)">
+                          <views:IconView Data="{x:Static vm:Icons.Trash}" Width="18" Height="18" />
+                        </Button>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </Grid>
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid>
+
+    <!-- =============================================================== ambient aurora -->
+    <Panel IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Classes.drift1="{Binding AmbientOn}" Width="880" Height="880" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-260,-380,0,0" Fill="{Binding AuroraA}" />
+      <Ellipse Classes.drift2="{Binding AmbientOn}" Width="760" Height="760" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-300,-240,0" Fill="{Binding AuroraB}" />
+      <Ellipse Classes.drift3="{Binding AmbientOn}" Width="820" Height="820" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="120,0,0,-470" Fill="{Binding AuroraC}" />
+    </Panel>
+    <Border IsHitTestVisible="False">
+      <Border.Background>
+        <RadialGradientBrush Center="50%,42%" RadiusX="88%" RadiusY="88%">
+          <GradientStop Color="#00000000" Offset="0.5" />
+          <GradientStop Color="#A0000000" Offset="1" />
+        </RadialGradientBrush>
+      </Border.Background>
+    </Border>
+
+    <!-- =============================================================== layout -->
+    <Grid ColumnDefinitions="236,26,*" Margin="16">
+
+      <!-- ============================ navigation rail ============================ -->
+      <Border Classes="glass e1" CornerRadius="26" Padding="12">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+          <StackPanel Orientation="Horizontal" Spacing="12" Margin="8,8,0,0">
+            <Grid Width="40" Height="40">
+              <Ellipse Width="84" Height="84" IsHitTestVisible="False">
+                <Ellipse.Fill>
+                  <RadialGradientBrush>
+                    <GradientStop Color="#401ED760" Offset="0" />
+                    <GradientStop Color="#001ED760" Offset="1" />
+                  </RadialGradientBrush>
+                </Ellipse.Fill>
+              </Ellipse>
+              <Image Source="avares://SpotifyLauncher/Assets/logo.png" Width="40" Height="40" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            </Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Spotify Launcher" FontWeight="Bold" FontSize="15" />
+              <TextBlock Text="{Binding VersionText}" Foreground="#A9B2C0" FontSize="12" />
+            </StackPanel>
+          </StackPanel>
+
+          <Grid Grid.Row="1" Margin="0,28,0,0" VerticalAlignment="Top">
+            <Border Height="48" VerticalAlignment="Top" CornerRadius="14" Background="#1AFFFFFF" BoxShadow="0 0 24 0 #261ED760" Margin="{Binding NavIndicatorMargin}" IsVisible="{Binding IsIndicatorVisible}">
+              <Border.Transitions>
+                <Transitions>
+                  <ThicknessTransition Property="Margin" Duration="0:0:0.3" Easing="CubicEaseOut" />
+                </Transitions>
+              </Border.Transitions>
+              <Border Width="3" Height="24" CornerRadius="2" Background="#1ED760" HorizontalAlignment="Left" Margin="1,0,0,0" />
+            </Border>
+            <StackPanel Spacing="4">
+              <Button Classes="p nav" Classes.on="{Binding IsHomeTab}" Command="{Binding TabCommand}" CommandParameter="home">
+                <Grid ColumnDefinitions="30,*,Auto">
+                  <views:IconView Data="{x:Static vm:Icons.Home}" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="Home" FontSize="14" VerticalAlignment="Center" />
+                  
+                </Grid>
+              </Button>
+              <Button Classes="p nav" Classes.on="{Binding IsActivityTab}" Command="{Binding TabCommand}" CommandParameter="activity">
+                <Grid ColumnDefinitions="30,*,Auto">
+                  <views:IconView Data="{x:Static vm:Icons.Terminal}" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="Activity" FontSize="14" VerticalAlignment="Center" />
+                  
+                </Grid>
+              </Button>
+              <Button Classes="p nav" Classes.on="{Binding IsBackupsTab}" Command="{Binding TabCommand}" CommandParameter="backups">
+                <Grid ColumnDefinitions="30,*,Auto">
+                  <views:IconView Data="{x:Static vm:Icons.Zip}" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="Backups" FontSize="14" VerticalAlignment="Center" />
+                  <Border Grid.Column="2" Background="#1FFFFFFF" CornerRadius="10" Padding="8,1" VerticalAlignment="Center" IsVisible="{Binding HasBackupCount}"><TextBlock Text="{Binding BackupCount}" FontSize="11" FontWeight="SemiBold" /></Border>
+                </Grid>
+              </Button>
+            </StackPanel>
+          </Grid>
+
+          <Border Grid.Row="2" Background="#1A1ED760" CornerRadius="14" Padding="14,10" VerticalAlignment="Bottom" Margin="0,0,0,10" IsVisible="{Binding SpotifyOpen}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Ellipse Classes="pulse" Width="9" Height="9" Fill="#1ED760" VerticalAlignment="Center" />
+              <TextBlock Text="Spotify is open" FontSize="12" FontWeight="SemiBold" Foreground="#B8F5CF" />
+            </StackPanel>
+          </Border>
+
+          <StackPanel Grid.Row="3" Spacing="2">
+            <Button Classes="p navsmall" Classes.on="{Binding IsSettingsTab}" Command="{Binding TabCommand}" CommandParameter="settings">
+              <Grid ColumnDefinitions="30,*">
+                <Border Grid.ColumnSpan="2" Width="3" Height="24" CornerRadius="2" Background="#1ED760" HorizontalAlignment="Left" Margin="-15,0,0,0" IsVisible="{Binding IsSettingsTab}" />
+                <views:IconView Data="{x:Static vm:Icons.Gear}" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="Settings" FontSize="14" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+            <Button Classes="p navsmall" Command="{Binding QuitCommand}">
+              <Grid ColumnDefinitions="30,*">
+                <views:IconView Data="{x:Static vm:Icons.Power}" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="Quit" FontSize="14" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- ============================ page + floating status bar ============================ -->
+      <Grid Grid.Column="2" RowDefinitions="*,Auto">
+        <TransitioningContentControl Content="{Binding CurrentPage}" Margin="0,8,8,0">
+          <TransitioningContentControl.PageTransition>
+            <CrossFade Duration="0:0:0.25" />
+          </TransitioningContentControl.PageTransition>
+        </TransitioningContentControl>
+
+        <Border Grid.Row="1" Classes="glassdark e6" Height="68" CornerRadius="34" Margin="0,16,8,0" BoxShadow="0 12 34 0 #66000000">
+          <Grid ColumnDefinitions="Auto,2.2*,4*,Auto" Margin="12,0,26,0">
+            <Grid Width="48" Height="48" VerticalAlignment="Center">
+              <Ellipse Classes.burst="{Binding SuccessBurst}" Width="48" Height="48" Stroke="#1ED760" StrokeThickness="2" Opacity="0"
+                       RenderTransformOrigin="50%,50%" IsHitTestVisible="False" />
+              <Border CornerRadius="24" Background="#12FFFFFF" IsVisible="{Binding PlayerIdle}">
+                <views:IconView Data="{x:Static vm:Icons.Sparkle}" Fill="#1ED760" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <Border CornerRadius="24" Background="#2A1ED760" IsVisible="{Binding IsBusy}">
+                <StackPanel Orientation="Horizontal" Spacing="4" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Border Width="4" Height="{Binding Eq1}" CornerRadius="2" Background="#1ED760" VerticalAlignment="Bottom" />
+                  <Border Width="4" Height="{Binding Eq2}" CornerRadius="2" Background="#1ED760" VerticalAlignment="Bottom" />
+                  <Border Width="4" Height="{Binding Eq3}" CornerRadius="2" Background="#1ED760" VerticalAlignment="Bottom" />
+                  <Border Width="4" Height="{Binding Eq4}" CornerRadius="2" Background="#1ED760" VerticalAlignment="Bottom" />
+                </StackPanel>
+              </Border>
+            </Grid>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,16,0">
+              <TextBlock Text="{Binding PlayerTitle}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" />
+              <TextBlock Text="{Binding PlayerSub}" Foreground="#A4ADBB" FontSize="12" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+            <Grid Grid.Column="2" ColumnDefinitions="64,*" VerticalAlignment="Center">
+              <TextBlock Text="{Binding ProgressLabel}" Foreground="#A4ADBB" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <ProgressBar Classes="pb" Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding ProgressShown}" IsIndeterminate="{Binding IsIndeterminate}" VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock Grid.Column="3" Text="{Binding Elapsed}" Foreground="#A4ADBB" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" IsVisible="{Binding IsBusy}" Margin="16,0,0,0" MinWidth="36" />
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- =============================================================== toasts -->
+    <ItemsControl ItemsSource="{Binding Toasts}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="150,0,0,84" IsHitTestVisible="False" ClipToBounds="False">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Border Padding="40,22" Background="Transparent">
+            <Border Classes="toast" Background="#FF15181E" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="22" Padding="16,11,22,11"
+                    BoxShadow="0 8 24 0 #73000000">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <views:IconView Data="{Binding Icon}" Fill="{Binding IconBrush}" Width="20" Height="20" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Text}" FontWeight="SemiBold" FontSize="13" HorizontalAlignment="Left" MaxWidth="520" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </StackPanel>
+            </Border>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <!-- =============================================================== dialogs -->
+    <Grid IsVisible="{Binding HasModal}">
+      <Border Classes="scrim" Background="#B8000000" PointerPressed="OnScrimPressed" />
+      <ContentControl Content="{Binding Modal}" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <ContentControl.ContentTemplate>
+          <DataTemplate>
+            <Border Padding="70" Background="Transparent">
+            <Border Classes="glassdark dialog" Width="{Binding DialogWidth}" Background="#FF16191F" CornerRadius="22" Padding="28,26,28,22"
+                    BoxShadow="0 16 44 0 #99000000">
+              <StackPanel>
+                <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Body}" IsVisible="{Binding HasBody}" Foreground="#C9CED8" TextWrapping="Wrap" Margin="0,10,0,0" LineHeight="21" />
+                <Border IsVisible="{Binding HasHint}" Background="#0FFFFFFF" CornerRadius="12" Padding="12" Margin="0,14,0,0">
+                  <TextBlock Text="{Binding Hint}" Foreground="#DEDEDE" FontSize="13" TextWrapping="Wrap" />
+                </Border>
+                <ScrollViewer IsVisible="{Binding HasExtra}" MaxHeight="400" VerticalScrollBarVisibility="Auto" Margin="0,14,0,0">
+                  <ContentControl Content="{Binding Extra}" />
+                </ScrollViewer>
+                <ItemsControl ItemsSource="{Binding Actions}" HorizontalAlignment="Right" Margin="0,22,0,0">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="8" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Button Classes="p pill" Content="{Binding Label}" Command="{Binding Command}"
+                              Background="{Binding Background}" Foreground="{Binding Foreground}"
+                              BorderBrush="{Binding BorderBrush}" BorderThickness="1" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+            </Border>
+          </DataTemplate>
+        </ContentControl.ContentTemplate>
+      </ContentControl>
+    </Grid>
+
+  </Grid>
+</Window>

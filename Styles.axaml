@@ -1,0 +1,620 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- One template for every button in the app; the look comes from the classes below. -->
+  <Style Selector="Button.p">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.12" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" />
+      </Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.p:disabled">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <!-- pills -->
+  <Style Selector="Button.pill">
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="18,0" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="Button.pill.small">
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="Button.pill:pointerover">
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+  <Style Selector="Button.green">
+    <Setter Property="Background" Value="#1ED760" />
+    <Setter Property="Foreground" Value="#000000" />
+  </Style>
+  <Style Selector="Button.outline">
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="BorderBrush" Value="#7C7C7C" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Button.outline:pointerover">
+    <Setter Property="BorderBrush" Value="#FFFFFF" />
+  </Style>
+
+  <!-- round icon buttons -->
+  <Style Selector="Button.icon">
+    <Setter Property="Width" Value="34" />
+    <Setter Property="Height" Value="34" />
+    <Setter Property="CornerRadius" Value="17" />
+  </Style>
+  <Style Selector="Button.icon:pointerover">
+    <Setter Property="Background" Value="#2A2A2A" />
+  </Style>
+  <Style Selector="Button.icon Path">
+    <Setter Property="Fill" Value="#B3B3B3" />
+  </Style>
+  <Style Selector="Button.icon:pointerover Path">
+    <Setter Property="Fill" Value="#FFFFFF" />
+  </Style>
+
+  <!-- sidebar tools -->
+  <Style Selector="Button.tool">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="6,5" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.tool:pointerover">
+    <Setter Property="Background" Value="#1F1F1F" />
+  </Style>
+  <Style Selector="Button.tool:pointerover Border.tile">
+    <Setter Property="Background" Value="#303030" />
+  </Style>
+  <Style Selector="Button.tool:pointerover Path.toolicon">
+    <Setter Property="Fill" Value="#1ED760" />
+  </Style>
+
+  <!-- the two launch cards -->
+  <Style Selector="Button.card">
+    <Setter Property="Background" Value="#E6181818" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="14" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.card:pointerover">
+    <Setter Property="Background" Value="#242424" />
+    <Setter Property="RenderTransform" Value="translateY(-3px)" />
+  </Style>
+
+  <!-- tabs -->
+  <Style Selector="Button.chip">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Background" Value="#1AFFFFFF" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="Button.chip:pointerover">
+    <Setter Property="Background" Value="#29FFFFFF" />
+  </Style>
+  <Style Selector="Button.chip.on">
+    <Setter Property="Background" Value="#FFFFFF" />
+    <Setter Property="Foreground" Value="#000000" />
+  </Style>
+  <Style Selector="Button.chip.on:pointerover">
+    <Setter Property="Background" Value="#FFFFFF" />
+  </Style>
+
+  <!-- text links in the log header -->
+  <Style Selector="Button.link">
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Foreground" Value="#B3B3B3" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="Button.link:pointerover">
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Background" Value="#1AFFFFFF" />
+  </Style>
+
+  <!-- backup row icon buttons are smaller -->
+  <Style Selector="Button.icon.sm">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="CornerRadius" Value="16" />
+  </Style>
+
+  <!-- toggle switch -->
+  <Style Selector="ToggleButton.switch">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Track" CornerRadius="13" Background="#5A5A5A">
+          <Ellipse Name="Knob" Width="20" Height="20" Margin="3" HorizontalAlignment="Left" Fill="#FFFFFF" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ToggleButton.switch:checked /template/ Border#Track">
+    <Setter Property="Background" Value="#1ED760" />
+  </Style>
+  <Style Selector="ToggleButton.switch:checked /template/ Ellipse#Knob">
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="Fill" Value="#000000" />
+  </Style>
+
+  <!-- progress bar -->
+  <Style Selector="ProgressBar.pb">
+    <Setter Property="Height" Value="4" />
+    <Setter Property="MinHeight" Value="4" />
+    <Setter Property="Foreground" Value="#1ED760" />
+    <Setter Property="Background" Value="#4D4D4D" />
+    <Setter Property="CornerRadius" Value="2" />
+  </Style>
+
+
+  <!-- ======================================================================= modern look -->
+  <!-- glass surfaces -->
+  <Style Selector="Border.glass">
+    <Setter Property="Background" Value="#0EFFFFFF" />
+    <Setter Property="BorderBrush">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#36FFFFFF" Offset="0" />
+        <GradientStop Color="#10FFFFFF" Offset="0.6" />
+        <GradientStop Color="#0AFFFFFF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="22" />
+  </Style>
+  <Style Selector="Border.glassdark">
+    <Setter Property="Background" Value="#E60E1015" />
+    <Setter Property="BorderBrush" Value="#1AFFFFFF" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- navigation rail -->
+  <Style Selector="Button.nav">
+    <Setter Property="Height" Value="48" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Foreground" Value="#A4ADBB" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="16,0" />
+  </Style>
+  <Style Selector="Button.nav:pointerover">
+    <Setter Property="Background" Value="#0FFFFFFF" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.nav Path">
+    <Setter Property="Fill" Value="#A4ADBB" />
+  </Style>
+  <Style Selector="Button.nav:pointerover Path">
+    <Setter Property="Fill" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.nav.on">
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.nav.on Path">
+    <Setter Property="Fill" Value="#1ED760" />
+  </Style>
+  <Style Selector="Button.navsmall">
+    <Setter Property="Height" Value="44" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Foreground" Value="#A4ADBB" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="16,0" />
+  </Style>
+  <Style Selector="Button.navsmall:pointerover">
+    <Setter Property="Background" Value="#0FFFFFFF" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.navsmall Path">
+    <Setter Property="Fill" Value="#A4ADBB" />
+  </Style>
+  <Style Selector="Button.navsmall:pointerover Path">
+    <Setter Property="Fill" Value="#FFFFFF" />
+  </Style>
+
+  <!-- poster launch cards -->
+  <Style Selector="Button.poster">
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.poster:pointerover">
+    <Setter Property="RenderTransform" Value="translateY(-5px)" />
+  </Style>
+  <Style Selector="Button.poster:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.985)" />
+  </Style>
+
+  <!-- quick action tiles -->
+  <Style Selector="Button.qa">
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Background" Value="#0EFFFFFF" />
+    <Setter Property="BorderBrush" Value="#17FFFFFF" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="Margin" Value="5" />
+  </Style>
+  <Style Selector="Button.qa:pointerover">
+    <Setter Property="Background" Value="#1AFFFFFF" />
+    <Setter Property="BorderBrush" Value="#5A1ED760" />
+  </Style>
+
+  <!-- outline pills read well on glass -->
+  <Style Selector="Button.outline">
+    <Setter Property="Background" Value="#0DFFFFFF" />
+  </Style>
+  <Style Selector="Button.outline:pointerover">
+    <Setter Property="Background" Value="#1AFFFFFF" />
+  </Style>
+  <Style Selector="Button.green">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#52F08F" Offset="0" />
+        <GradientStop Color="#1ED760" Offset="0.55" />
+        <GradientStop Color="#14B853" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="Button.green:pointerover">
+    <Setter Property="Opacity" Value="0.93" />
+  </Style>
+
+  <!-- ambient aurora: slow endless drift -->
+  <Style Selector="Ellipse.drift1">
+    <Style.Animations>
+      <Animation Duration="0:0:22" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="-40" /><Setter Property="TranslateTransform.Y" Value="0" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="90" /><Setter Property="TranslateTransform.Y" Value="70" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Ellipse.drift2">
+    <Style.Animations>
+      <Animation Duration="0:0:27" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="60" /><Setter Property="TranslateTransform.Y" Value="40" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="-80" /><Setter Property="TranslateTransform.Y" Value="-30" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Ellipse.drift3">
+    <Style.Animations>
+      <Animation Duration="0:0:31" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="-60" /><Setter Property="TranslateTransform.Y" Value="30" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="70" /><Setter Property="TranslateTransform.Y" Value="-60" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- breathing glow (used while working and on the "open" dot) -->
+  <Style Selector="Ellipse.pulse, Border.pulse">
+    <Style.Animations>
+      <Animation Duration="0:0:1.1" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.25" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.95" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- entrance animations: rise and fade in, staggered by class -->
+  <Style Selector="Control.e1">
+    <Style.Animations>
+      <Animation Duration="0:0:0.6" Delay="0:0:0.04" FillMode="Both" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+          <Setter Property="TranslateTransform.Y" Value="24" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+          <Setter Property="TranslateTransform.Y" Value="0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Control.e2">
+    <Style.Animations>
+      <Animation Duration="0:0:0.6" Delay="0:0:0.10" FillMode="Both" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+          <Setter Property="TranslateTransform.Y" Value="24" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+          <Setter Property="TranslateTransform.Y" Value="0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Control.e3">
+    <Style.Animations>
+      <Animation Duration="0:0:0.6" Delay="0:0:0.16" FillMode="Both" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+          <Setter Property="TranslateTransform.Y" Value="24" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+          <Setter Property="TranslateTransform.Y" Value="0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Control.e4">
+    <Style.Animations>
+      <Animation Duration="0:0:0.6" Delay="0:0:0.22" FillMode="Both" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+          <Setter Property="TranslateTransform.Y" Value="24" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+          <Setter Property="TranslateTransform.Y" Value="0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Control.e5">
+    <Style.Animations>
+      <Animation Duration="0:0:0.6" Delay="0:0:0.28" FillMode="Both" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+          <Setter Property="TranslateTransform.Y" Value="24" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+          <Setter Property="TranslateTransform.Y" Value="0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Control.e6">
+    <Style.Animations>
+      <Animation Duration="0:0:0.6" Delay="0:0:0.36" FillMode="Both" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+          <Setter Property="TranslateTransform.Y" Value="24" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+          <Setter Property="TranslateTransform.Y" Value="0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- a log line slides in from the left -->
+  <Style Selector="Grid.logline">
+    <Style.Animations>
+      <Animation Duration="0:0:0.35" FillMode="Both" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /><Setter Property="TranslateTransform.X" Value="-14" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /><Setter Property="TranslateTransform.X" Value="0" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- toasts rise in; dialogs settle in -->
+  <Style Selector="Border.toast">
+    <Style.Animations>
+      <Animation Duration="0:0:0.4" FillMode="Both" Easing="BackEaseOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /><Setter Property="TranslateTransform.Y" Value="30" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /><Setter Property="TranslateTransform.Y" Value="0" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Border.dialog">
+    <Style.Animations>
+      <Animation Duration="0:0:0.28" FillMode="Both" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /><Setter Property="TranslateTransform.Y" Value="22" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /><Setter Property="TranslateTransform.Y" Value="0" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Border.scrim">
+    <Style.Animations>
+      <Animation Duration="0:0:0.22" FillMode="Both">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+
+  <!-- ======================================================================= polish pass -->
+  <!-- keyboard focus ring -->
+  <Style Selector="Button.p:focus-visible">
+    <Setter Property="BorderBrush" Value="#99FFFFFF" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+
+  <!-- sparkles breathe -->
+  <Style Selector="Control.tw1">
+    <Style.Animations>
+      <Animation Duration="0:0:2.2" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.35" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Control.tw2">
+    <Style.Animations>
+      <Animation Duration="0:0:3.1" Delay="0:0:0.8" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.2" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.9" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Control.tw3">
+    <Style.Animations>
+      <Animation Duration="0:0:2.7" Delay="0:0:1.5" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.15" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.8" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- vanilla card: slow rings spreading outwards -->
+  <Style Selector="Ellipse.wave1, Ellipse.wave2, Ellipse.wave3">
+    <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+    <Setter Property="Opacity" Value="0" />
+  </Style>
+  <Style Selector="Ellipse.wave1">
+    <Style.Animations>
+      <Animation Duration="0:0:6" IterationCount="INFINITE" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%"><Setter Property="ScaleTransform.ScaleX" Value="0.3" /><Setter Property="ScaleTransform.ScaleY" Value="0.3" /><Setter Property="Opacity" Value="0.55" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="ScaleTransform.ScaleX" Value="1.6" /><Setter Property="ScaleTransform.ScaleY" Value="1.6" /><Setter Property="Opacity" Value="0" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Ellipse.wave2">
+    <Style.Animations>
+      <Animation Duration="0:0:6" Delay="0:0:2" IterationCount="INFINITE" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%"><Setter Property="ScaleTransform.ScaleX" Value="0.3" /><Setter Property="ScaleTransform.ScaleY" Value="0.3" /><Setter Property="Opacity" Value="0.55" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="ScaleTransform.ScaleX" Value="1.6" /><Setter Property="ScaleTransform.ScaleY" Value="1.6" /><Setter Property="Opacity" Value="0" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Ellipse.wave3">
+    <Style.Animations>
+      <Animation Duration="0:0:6" Delay="0:0:4" IterationCount="INFINITE" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%"><Setter Property="ScaleTransform.ScaleX" Value="0.3" /><Setter Property="ScaleTransform.ScaleY" Value="0.3" /><Setter Property="Opacity" Value="0.55" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="ScaleTransform.ScaleX" Value="1.6" /><Setter Property="ScaleTransform.ScaleY" Value="1.6" /><Setter Property="Opacity" Value="0" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- a streak of light crosses a card when the pointer arrives -->
+  <Style Selector="Button.poster:pointerover Border.sheen">
+    <Style.Animations>
+      <Animation Duration="0:0:0.85" Easing="CubicEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /><Setter Property="TranslateTransform.X" Value="-220" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /><Setter Property="TranslateTransform.X" Value="1100" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- success ripple from the status orb -->
+  <Style Selector="Ellipse.burst">
+    <Style.Animations>
+      <Animation Duration="0:0:1.1" FillMode="None" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%"><Setter Property="ScaleTransform.ScaleX" Value="0.5" /><Setter Property="ScaleTransform.ScaleY" Value="0.5" /><Setter Property="Opacity" Value="0.9" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="ScaleTransform.ScaleX" Value="2.8" /><Setter Property="ScaleTransform.ScaleY" Value="2.8" /><Setter Property="Opacity" Value="0" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- placeholders while the first scan runs -->
+  <Style Selector="Border.skeleton">
+    <Setter Property="Background" Value="#14FFFFFF" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Style.Animations>
+      <Animation Duration="0:0:1.0" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.35" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+
+  <!-- segmented choice buttons on the Settings page -->
+  <Style Selector="Button.seg">
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Background" Value="#10FFFFFF" />
+    <Setter Property="Foreground" Value="#C9CED8" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.seg:pointerover">
+    <Setter Property="Background" Value="#22FFFFFF" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.seg.on">
+    <Setter Property="Background" Value="#1ED760" />
+    <Setter Property="Foreground" Value="#000000" />
+  </Style>
+  <Style Selector="Button.seg.on:pointerover">
+    <Setter Property="Background" Value="#3BE477" />
+  </Style>
+
+  <Style Selector="TextBox.field">
+    <Setter Property="Background" Value="#14FFFFFF" />
+    <Setter Property="BorderBrush" Value="#22FFFFFF" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Courier New" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="MinHeight" Value="36" />
+  </Style>
+
+
+  <!-- Settings button when its page is open -->
+  <Style Selector="Button.navsmall.on">
+    <Setter Property="Background" Value="#1AFFFFFF" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.navsmall.on Path">
+    <Setter Property="Fill" Value="#1ED760" />
+  </Style>
+  <Style Selector="ToggleButton.switch:disabled">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+
+</Styles>
