@@ -8,6 +8,7 @@ public class StartupOptions
 {
     public string RunAction;         // an action name understood by Service, or null
     public bool Tray;                // --tray: start hidden in the system tray
+    public bool Updated;             // --updated: restarted by the self-update; wait for the old copy to exit
 
     static readonly Dictionary<string, string> Map = new Dictionary<string, string>
     {
@@ -21,6 +22,7 @@ public class StartupOptions
         for (int i = 0; i < args.Length; i++)
         {
             if (args[i] == "--tray") o.Tray = true;
+            if (args[i] == "--updated") o.Updated = true;
             if (args[i] == "--run" && i + 1 < args.Length && Map.TryGetValue(args[i + 1].ToLowerInvariant(), out var action))
                 o.RunAction = action;
         }
@@ -59,7 +61,13 @@ internal static class Program
             AppHost.Options = StartupOptions.Parse(args);
 
             var sys = new SystemOps();
-            if (!sys.SingleInstanceLock())
+            bool first = sys.SingleInstanceLock();
+            for (int i = 0; !first && AppHost.Options.Updated && i < 75; i++)
+            {
+                Thread.Sleep(200);
+                first = sys.SingleInstanceLock();
+            }
+            if (!first)
             {
                 // Already running: hand over to that copy and leave. (A silent --tray start has nothing to hand over.)
                 if (AppHost.Options.Tray && AppHost.Options.RunAction == null) return 0;
@@ -73,6 +81,7 @@ internal static class Program
                 return ok ? 0 : 1;
             }
 
+            SelfUpdate.CleanUp(Environment.ProcessPath);
             AppHost.Service = new Service(AppHost.Env, sys);
             AppHost.Ipc = new IpcServer();
             AppHost.Ipc.Start();

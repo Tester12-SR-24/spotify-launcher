@@ -297,6 +297,7 @@ public class SettingsData
     public bool AskBeforeRestart { get; set; } = true;
     public bool CloseToTray { get; set; } = true;
     public bool LaunchAtSignIn { get; set; } = false;
+    public bool CheckLauncherUpdates { get; set; } = true;
     public bool CalmMode { get; set; } = false;
     public bool BlockSpotifyUpdates { get; set; } = false;
     public int UpdateCheckHours { get; set; } = 6;

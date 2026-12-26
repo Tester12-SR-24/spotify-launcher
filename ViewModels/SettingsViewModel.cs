@@ -39,7 +39,8 @@ public class SettingsViewModel : Observable
     readonly Service _svc;
     readonly MainViewModel _main;
     bool _loading, _flagsDirty;
-    bool _autoRepair, _autoUpdate, _autoBackup, _closeAfter, _askRestart, _signIn, _blockUpdates, _calm, _toTray, _launchAtSignIn;
+    bool _autoRepair, _autoUpdate, _autoBackup, _closeAfter, _askRestart, _signIn, _blockUpdates, _calm, _toTray, _launchAtSignIn, _checkLauncher, _updateReady;
+    string _launcherStatus = "Version " + AppInfo.Version + " is installed.";
     string _flags = "", _flagsStatus = "", _folder = "";
     IBrush _flagsBrush = Pal.Muted;
 
@@ -48,6 +49,9 @@ public class SettingsViewModel : Observable
     public ChoiceGroup BackupEvery { get; }
     public ChoiceGroup KeepBackups { get; }
 
+    public ICommand CheckLauncherCommand { get; }
+    public ICommand InstallLauncherCommand { get; }
+    public ICommand ReleasesCommand { get; }
     public ICommand SaveFlagsCommand { get; }
     public ICommand ChangeFolderCommand { get; }
     public ICommand ResetFolderCommand { get; }
@@ -67,6 +71,9 @@ public class SettingsViewModel : Observable
         BackupEvery = new ChoiceGroup("auto_backup_days", new[] { ("Daily", 1), ("Weekly", 7), ("Monthly", 30) }, pick);
         KeepBackups = new ChoiceGroup("keep_auto_backups", new[] { ("3", 3), ("5", 5), ("10", 10), ("20", 20) }, pick);
         SaveFlagsCommand = new RelayCommand(SaveFlags);
+        CheckLauncherCommand = new RelayCommand(CheckLauncher);
+        InstallLauncherCommand = new RelayCommand(() => _main.StartAction("update_launcher"));
+        ReleasesCommand = new RelayCommand(() => _svc.Sys.OpenPath(SelfUpdate.ReleasesPage));
         ChangeFolderCommand = new RelayCommand(() => _main.ChooseBackupFolder());
         ResetFolderCommand = new RelayCommand(() => _main.ResetBackupFolder());
         ReinstallCliCommand = new RelayCommand(() => _main.ReinstallCliAsk());
@@ -99,6 +106,17 @@ public class SettingsViewModel : Observable
     }
 
     async void RewriteStartup() => await Task.Run(() => _svc.SetStartAtSignIn(true));
+
+    public bool CheckLauncherUpdates { get => _checkLauncher; set { if (Set(ref _checkLauncher, value) && !_loading) _svc.SetBool("check_launcher_updates", value); } }
+    public string LauncherStatus { get => _launcherStatus; set => Set(ref _launcherStatus, value); }
+    public bool UpdateReady { get => _updateReady; set => Set(ref _updateReady, value); }
+
+    async void CheckLauncher()
+    {
+        LauncherStatus = "Checking...";
+        LauncherStatus = await Task.Run(() => _svc.CheckLauncher());
+        UpdateReady = _svc.Core.PendingLauncher != null;
+    }
 
     public bool CalmMode
     {
@@ -200,6 +218,7 @@ public class SettingsViewModel : Observable
             AutoRepair = st.AutoRepair; AutoUpdate = st.AutoUpdateSpicetify; AutoBackup = st.AutoBackup; CloseAfter = st.CloseAfterLaunch;
             AskRestart = st.AskBeforeRestart; CalmMode = st.CalmMode; StartAtSignIn = st.StartAtSignIn; BlockUpdates = st.BlockSpotifyUpdates;
             CloseToTray = st.CloseToTray; LaunchAtSignIn = st.LaunchAtSignIn;
+            CheckLauncherUpdates = st.CheckLauncherUpdates; UpdateReady = _svc.Core.PendingLauncher != null;
             Monitor.Select(st.MonitorSeconds); UpdateCheck.Select(st.UpdateCheckHours);
             BackupEvery.Select(st.AutoBackupDays); KeepBackups.Select(st.KeepAutoBackups);
             if (!_flagsDirty) LaunchFlags = st.LaunchFlagsText ?? "";

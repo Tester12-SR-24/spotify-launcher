@@ -52,6 +52,16 @@ public partial class MainWindow : Window, IWindowHost
         KeyUp += (s, e) => ViewModel.ShiftHeld = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
         KeyDown += OnKeyDown;
         Closing += OnClosing;
+        service.RestartRequested += () => Dispatcher.UIThread.Post(() =>
+        {
+            string exe = Environment.ProcessPath;
+            try
+            {
+                service.Sys.StartDetached(exe, new List<string> { "--updated" }, Path.GetDirectoryName(exe));
+                CloseApp();
+            }
+            catch (Exception ex) { ViewModel.ShowToast("err", "Updated. Please reopen the launcher: " + ex.Message); }
+        });
     }
 
     // ------------------------------------------------------------------ window behaviour

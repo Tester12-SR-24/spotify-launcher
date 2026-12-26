@@ -4,17 +4,19 @@ A native Windows launcher for Spotify and Spicetify, written in C# on **Avalonia
 
 > Unofficial project. Not affiliated with or endorsed by Spotify or the Spicetify team.
 
-A ready-built `SpotifyLauncher.exe` is attached to each successful run under the repository's **Actions** tab.
+## Download
 
-## Build the .exe
+Get `SpotifyLauncher.exe` from the [latest release](https://github.com/Tester12-SR-24/spotify-launcher/releases/latest) and run it. It is self-contained, so no .NET install is needed.
 
-1. Double-click **`build_exe.bat`**.
-2. If the .NET 8 SDK is missing it offers to install it with winget (then run the script again).
-3. After a minute or two `SpotifyLauncher.exe` appears next to it. It is self-contained (about 70 MB), so it needs no .NET install to run.
+The launcher checks that page for updates (Settings, "Launcher updates") and can update itself: it downloads the new exe, verifies its SHA-256 and restarts.
 
-For development: `dotnet run` in this folder.
+## Releases
 
-> The first build downloads Avalonia and the .NET runtime pack from NuGet (about 100 MB, once).
+Every push to `main` that changes more than documentation runs `.github/workflows/release.yml`. It builds the exe and creates the tag and release `v<Version>` from `SpotifyLauncher.csproj`. While the version number stays the same, the tag and exe move to the newest build.
+
+## Development
+
+With the .NET 8 SDK installed, run `dotnet run` in this folder.
 
 ## What it does
 
@@ -27,6 +29,7 @@ For development: `dotnet run` in this folder.
   - *Repair & updates:* repair automatically, keep Spicetify up to date, how often to check for updates, pause Spotify's own updates.
   - *Backups:* automatic safety backups, how often, how many to keep, backup folder.
   - *Appearance:* calm mode, which keeps the background still.
+  - *Launcher updates:* automatic check, check now, update and restart.
   - *Maintenance:* reinstall Spicetify or Spotify, export diagnostics, open the Spicetify folder, view the log, reset all settings.
 
 ### Notes on a few settings

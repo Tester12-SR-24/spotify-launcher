@@ -94,7 +94,7 @@ public class AppState
     public UpdateInfo Update = new UpdateInfo();
     public string BackupsPath = "", LogPath = "", UserdataPath = "";
     public bool AutoRepair, AutoBackup, AutoUpdateSpicetify, CloseAfterLaunch;
-    public bool AskBeforeRestart, CalmMode, StartAtSignIn, BlockSpotifyUpdates, CloseToTray, LaunchAtSignIn;
+    public bool AskBeforeRestart, CalmMode, StartAtSignIn, BlockSpotifyUpdates, CloseToTray, LaunchAtSignIn, CheckLauncherUpdates;
     public int UpdateCheckHours, AutoBackupDays, KeepAutoBackups, MonitorSeconds;
     public string LaunchFlagsText = "";
     public string BackupDirSetting = "";

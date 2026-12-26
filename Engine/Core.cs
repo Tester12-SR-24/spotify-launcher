@@ -337,6 +337,9 @@ public partial class Core
     public List<Notice> Notices(Snap s)
     {
         var outList = new List<Notice>();
+        LauncherRelease launcher = PendingLauncher;
+        if (launcher != null)
+            outList.Add(new Notice { Id = "launcher", Level = "info", Text = $"A new Spotify Launcher build is available (v{launcher.Version}).", Action = "Update", Job = "update_launcher" });
         UpdateInfo up = UpdatePublic(s);
         if (up.Available && s.CliSupported)
             outList.Add(new Notice { Id = "update", Level = "info", Text = $"Spicetify v{up.Latest} is out. You have v{up.Installed}.", Action = "Update", Job = "update_cli" });
@@ -373,7 +376,7 @@ public partial class Core
             AutoRepair = settings.AutoRepair, AutoBackup = settings.AutoBackup, AutoUpdateSpicetify = settings.AutoUpdateSpicetify,
             CloseAfterLaunch = settings.CloseAfterLaunch, BackupDirSetting = settings.Data.BackupDir ?? "",
             AskBeforeRestart = settings.AskBeforeRestart, CalmMode = settings.CalmMode, StartAtSignIn = system.AutostartEnabled(),
-            CloseToTray = settings.Data.CloseToTray, LaunchAtSignIn = settings.Data.LaunchAtSignIn,
+            CloseToTray = settings.Data.CloseToTray, LaunchAtSignIn = settings.Data.LaunchAtSignIn, CheckLauncherUpdates = settings.Data.CheckLauncherUpdates,
             BlockSpotifyUpdates = settings.Data.BlockSpotifyUpdates, UpdateCheckHours = settings.UpdateCheckHours,
             AutoBackupDays = settings.AutoBackupDays, KeepAutoBackups = settings.KeepAutoBackups, MonitorSeconds = settings.MonitorSeconds,
             LaunchFlagsText = string.Join(" ", s.LaunchFlags),

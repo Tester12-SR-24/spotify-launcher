@@ -28,6 +28,7 @@ public class Service
         ["backup"] = "Creating backup",
         ["restore"] = "Restoring backup",
         ["update_cli"] = "Updating Spicetify",
+        ["update_launcher"] = "Updating the launcher",
         ["diagnostics"] = "Collecting diagnostics",
         ["reinstall_cli"] = "Reinstalling Spicetify",
         ["reinstall_spotify"] = "Reinstalling Spotify",
@@ -59,6 +60,7 @@ public class Service
     public readonly Core Core;
     public event Action<UiEvent> EventRaised;
     public event Action QuitRequested;
+    public event Action RestartRequested;     // a new launcher .exe is in place
     public volatile AppState LatestState;
 
     readonly object _lock = new object();
@@ -85,6 +87,7 @@ public class Service
             ["backup"] = a => Core.BackupNow(),
             ["restore"] = a => Core.RestoreBackup(a ?? ""),
             ["update_cli"] = a => Core.UpdateCliAction(),
+            ["update_launcher"] = a => Core.UpdateLauncher(),
             ["diagnostics"] = a => Core.ExportDiagnostics(),
             ["reinstall_cli"] = a => Core.ReinstallCli(),
             ["reinstall_spotify"] = a => Core.ReinstallSpotify(),
@@ -164,6 +167,10 @@ public class Service
             Checks = result.Checks, Fixable = result.Fixable, Path = result.Path,
         });
         RequestRefresh();
+        if (result.Ok && !result.Cancelled && result.Fixable && action == "update_launcher")
+        {
+            Task.Delay(900).ContinueWith(_ => RestartRequested?.Invoke());
+        }
         if (result.Ok && action.StartsWith("launch_", StringComparison.Ordinal) && Settings.CloseAfterLaunch)
         {
             Task.Delay(1500).ContinueWith(_ => QuitRequested?.Invoke());
@@ -214,7 +221,7 @@ public class Service
 
     void BackgroundLoop()
     {
-        double lastUpdateCheck = 0, lastBackupCheck = 0;
+        double lastUpdateCheck = 0, lastBackupCheck = 0, lastLauncherCheck = 0;
         SyncUpdateBlock();
         while (!_stop)
         {
@@ -226,6 +233,11 @@ public class Service
                 {
                     lastUpdateCheck = Clock.Now;
                     Core.CheckUpdate();
+                }
+                if (Settings.Data.CheckLauncherUpdates && Clock.Now - lastLauncherCheck > 6 * 3600)
+                {
+                    lastLauncherCheck = Clock.Now;
+                    Core.CheckLauncher();
                 }
                 LatestState = Core.State(true);
                 if (!Busy && Settings.AutoBackup && Clock.Now - lastBackupCheck > 600)
@@ -253,6 +265,7 @@ public class Service
             case "ask_before_restart": Settings.Data.AskBeforeRestart = value; break;
             case "calm_mode": Settings.Data.CalmMode = value; break;
             case "close_to_tray": Settings.Data.CloseToTray = value; break;
+            case "check_launcher_updates": Settings.Data.CheckLauncherUpdates = value; break;
             case "launch_at_sign_in": Settings.Data.LaunchAtSignIn = value; break;
             default: return;
         }
@@ -311,6 +324,14 @@ public class Service
             }
         }
         catch (Exception) { }
+    }
+
+    /// <summary>"Check now" on the Settings page. Blocking: call off the UI thread.</summary>
+    public string CheckLauncher()
+    {
+        try { return Core.CheckLauncher(); }
+        catch (Exception ex) { return "Couldn't check: " + ex.Message; }
+        finally { RequestRefresh(); }
     }
 
     /// <summary>Returns an error message, or null when saved. Blocking: call off the UI thread.</summary>

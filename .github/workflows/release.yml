@@ -1,0 +1,57 @@
+name: Build and release
+
+# Builds the exe. On main it also creates the release tag (v<Version from the .csproj>) and attaches the exe.
+# While the version stays the same, the tag and the exe are moved to the newest build.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish single-file exe
+        run: >
+          dotnet publish SpotifyLauncher.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpotifyLauncher-win-x64
+          path: publish/SpotifyLauncher.exe
+          if-no-files-found: error
+      - name: Tag and release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = ([xml](Get-Content SpotifyLauncher.csproj -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          if (-not $version) { throw "No <Version> in SpotifyLauncher.csproj" }
+          $tag = "v$version"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f $tag $env:GITHUB_SHA
+          git push -f origin "refs/tags/$tag"
+          if ($LASTEXITCODE -ne 0) { throw "Could not push the tag" }
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag publish/SpotifyLauncher.exe --clobber
+          } else {
+            gh release create $tag publish/SpotifyLauncher.exe --verify-tag --title "Spotify Launcher $version" --notes "Download SpotifyLauncher.exe below and run it."
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Could not publish the release" }
