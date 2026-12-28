@@ -77,7 +77,7 @@ internal static class Program
                     ok = AppHost.Options.RunAction != null ? SpotifyLauncher.Ipc.Send("run", AppHost.Options.RunAction) : SpotifyLauncher.Ipc.Send("focus");
                     if (!ok) Thread.Sleep(200);
                 }
-                if (!ok) Fatal("Spotify Launcher seems to be running already, but I couldn't reach it.\nClose it from Task Manager and try again.");
+                if (!ok) Fatal("Spotify Launcher seems to be running already, but couldn't be reached.\nClose it from Task Manager and try again.");
                 return ok ? 0 : 1;
             }
 

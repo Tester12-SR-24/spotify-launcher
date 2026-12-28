@@ -59,7 +59,7 @@ public partial class Core
         if (!system.SpotifyRunning()) return;
         Log("info", "Closing Spotify...");
         if (!system.KillSpotify())
-            throw new LauncherError("I couldn't close Spotify.", "Close it from the tray icon or Task Manager, then try again.");
+            throw new LauncherError("Couldn't close Spotify.", "Close it from the tray icon or Task Manager, then try again.");
         io.Changed();
     }
 
@@ -499,7 +499,7 @@ public partial class Core
         using (var sha = SHA256.Create())
             actual = Convert.ToHexString(sha.ComputeHash(fs)).ToLowerInvariant();
         if (actual != digest.ToLowerInvariant())
-            throw new LauncherError("The Spicetify download didn't match GitHub's checksum, so I threw it away.",
+            throw new LauncherError("The Spicetify download didn't match GitHub's checksum, so it's thrown away.",
                 "This can happen on a flaky connection or behind a filtering proxy. Try again.");
         Log("dim", "Checksum verified (SHA-256).");
     }
@@ -540,7 +540,7 @@ public partial class Core
         }
         catch (NetError ex)
         {
-            throw new LauncherError("I couldn't download Spicetify: " + ex.Message,
+            throw new LauncherError("Couldn't download Spicetify: " + ex.Message,
                 "Check your internet connection (or a VPN/firewall blocking github.com) and try again.");
         }
         finally
@@ -634,7 +634,7 @@ public partial class Core
         Snap s = Inspect();
         BlockIfAdmin(s);
         UpdateInfo info = CheckUpdate(true, 15);
-        if (info.Offline) throw new LauncherError("I couldn't reach GitHub to check for updates.", "Check your connection and try again.");
+        if (info.Offline) throw new LauncherError("Couldn't reach GitHub to check for updates.", "Check your connection and try again.");
         if (s.CliPath == "")
         {
             InstallCli(true);
@@ -664,7 +664,7 @@ public partial class Core
         try { http.Download(SpotifyInstallerUrl, dest, f => io.Progress(0.1 + 0.2 * f, "Downloading the Spotify installer")); }
         catch (NetError ex)
         {
-            throw new LauncherError("I couldn't download the Spotify installer: " + ex.Message,
+            throw new LauncherError("Couldn't download the Spotify installer: " + ex.Message,
                 "You can also install it from spotify.com/download and then run me again.");
         }
         Log("info", "Running the official Spotify installer. A small window may appear.");
@@ -678,7 +678,7 @@ public partial class Core
             if (File.Exists(Path.Combine(env.SpotifyDefault, "Spotify.exe")) || FindSpotify(new Dictionary<string, Dictionary<string, string>>()) != null) { found = true; break; }
             Clock.Sleep(1);
         }
-        if (!found) throw new LauncherError("The installer finished, but I can't find Spotify.", "Install it from spotify.com/download.");
+        if (!found) throw new LauncherError("The installer finished, but can't find Spotify.", "Install it from spotify.com/download.");
         Log("ok", "Spotify is installed.");
         io.Changed();
     }
@@ -748,7 +748,7 @@ public partial class Core
             if (s.PrefsPath != "") { fixes.Add("prefs_path"); fixes.Add(s.PrefsPath); }
             Log("warn", "Spicetify's config pointed at the wrong Spotify folder. Fixing it.");
             RunResult r = Cli(fixes, 60);
-            if (!r.Ok) throw new LauncherError("I couldn't correct Spicetify's Spotify path.", r.Tail());
+            if (!r.Ok) throw new LauncherError("Couldn't correct Spicetify's Spotify path.", r.Tail());
             s = Inspect();
         }
         return s;

@@ -9,7 +9,7 @@
     <AssemblyName>SpotifyLauncher</AssemblyName>
     <RootNamespace>SpotifyLauncher</RootNamespace>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
-    <Version>3.0</Version>
+    <Version>3.1</Version>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <NoWarn>$(NoWarn);CA1416;CS1998;CS8632;CS0168;CS0219;CS0649</NoWarn>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

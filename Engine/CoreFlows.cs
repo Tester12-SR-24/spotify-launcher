@@ -93,7 +93,7 @@ public partial class Core
             }
             case "update_cli":
             {
-                Log("info", "Checking for a newer Spicetify (new Spotify versions sometimes need one).");
+                Log("info", "Checking for a newer Spicetify (new Spotify versions sometimes need one because of course it does).");
                 try
                 {
                     UpdateInfo info = CheckUpdate(true, 10);
@@ -110,7 +110,7 @@ public partial class Core
             case "reinstall_spotify":
             {
                 if (!io.Confirm("Reinstall Spotify?",
-                        "Spotify's files are in a state I can't repair safely. Reinstalling Spotify with the official installer fixes this and keeps your login and settings.",
+                        "Spotify's files are in a state that can't be repaired safely. Reinstalling Spotify with the official installer fixes this and keeps your login and settings.",
                         "Reinstall", "Cancel"))
                     throw new Declined();
                 ClosedOrRaise();
@@ -277,7 +277,7 @@ public partial class Core
                         settings.Data.BlockedCli = bad;
                         settings.Save();
                         history.Add("rollback", $"Spicetify v{bad} failed on this Spotify, went back to v{_justUpdated}");
-                        Log("warn", $"Spicetify v{bad} didn't work here, so I went back and won't auto-install it again.");
+                        Log("warn", $"Spicetify v{bad} didn't work here, so rollback was initiated and will not auto-install again.");
                     }
                     _justUpdated = "";
                 }
@@ -293,7 +293,7 @@ public partial class Core
             }
             if (settings.Data.AppliedFp != "" && s.BackupStatus == "ok")
             {
-                Log("warn", "Spicetify reported success but I couldn't confirm the patched files; continuing.");
+                Log("warn", "Spicetify reported success but couldn't confirm the patched files; continuing.");
                 return s;
             }
             forceApply = false;
@@ -345,7 +345,7 @@ public partial class Core
         if (modded && pending)
         {
             secs = Math.Max(secs, 120);
-            Log("info", "Spotify has an update staged, so I'll watch it for longer.");
+            Log("info", "Spotify has an update staged, Will watch it for longer.");
         }
         int needStable = modded ? 12 : 4, needElapsed = modded ? 15 : 4;
         string spot = s.SpotifyDir;
@@ -383,7 +383,7 @@ public partial class Core
                     }
                     if (repairs >= 2)
                     {
-                        Log("err", "Spotify keeps undoing Spicetify. Stopping here so I don't loop forever.");
+                        Log("err", "Spotify keeps undoing Spicetify. Stopping here so it doesn't loop forever.");
                         return "undone";
                     }
                     repairs++;
@@ -451,7 +451,7 @@ public partial class Core
         }
         if (s.CliPath != "" && s.CliVersion != "" && !s.CliSupported)
         {
-            Log("warn", $"Spicetify v{s.CliVersion} manages itself, so I'll just start Spotify.");
+            Log("warn", $"Spicetify v{s.CliVersion} manages itself.  Just starting Spotify anyways.");
             StartSpotify(s, new List<string>());
             return JobResult.Success("Started Spotify (Spicetify v3 is managing it).");
         }
@@ -491,7 +491,7 @@ public partial class Core
         if (status == "quick_exit")
         {
             if (io.Confirm("Did Spotify just crash?",
-                    "Spotify closed within seconds of launching with Spicetify. If it crashed, I can switch to plain Spotify and remember this version combination, so I ask before using Spicetify with it again.",
+                    "Spotify closed within seconds of launching with Spicetify. If it crashed, can switch to plain Spotify and remember this version combination.",
                     "Switch to vanilla", "It was me"))
             {
                 settings.Data.UnstablePair = pair;

@@ -64,13 +64,13 @@ public static class SelfUpdate
     public static void Install(LauncherRelease release, Http http, string exePath, Action<double> progress)
     {
         if (!CanReplace(exePath)) throw new LauncherError("This copy can't update itself.", "Download the new version from " + ReleasesPage);
-        if (release.Digest == "") throw new LauncherError("The release has no checksum, so I won't install it.", "Download it from " + ReleasesPage);
+        if (release.Digest == "") throw new LauncherError("The release has no checksum, so it won't be installed.", "Download it from " + ReleasesPage);
         string fresh = exePath + ".new", old = exePath + ".old";
         try
         {
             http.Download(release.Url, fresh, progress);
             if (Hash(fresh) != release.Digest)
-                throw new LauncherError("The download didn't match GitHub's checksum, so I threw it away.", "Try again in a moment.");
+                throw new LauncherError("The download didn't match GitHub's checksum, so I threw it away. Don't ask.", "Try again in a moment.");
             File.Move(exePath, old, true);
             try { File.Move(fresh, exePath); }
             catch (Exception)
@@ -79,9 +79,9 @@ public static class SelfUpdate
                 throw;
             }
         }
-        catch (NetError ex) { throw new LauncherError("I couldn't download the update: " + ex.Message, "Check your connection and try again."); }
-        catch (UnauthorizedAccessException) { throw new LauncherError("I'm not allowed to replace the launcher where it is.", "Move SpotifyLauncher.exe to a folder you own, such as your Desktop or Documents."); }
-        catch (IOException ex) { throw new LauncherError("I couldn't replace the launcher: " + ex.Message, "Close other copies and try again."); }
+        catch (NetError ex) { throw new LauncherError("Couldn't download the update: " + ex.Message, "Check your connection and try again."); }
+        catch (UnauthorizedAccessException) { throw new LauncherError("Not allowed to replace the launcher where it is.", "Move SpotifyLauncher.exe to a folder you own, such as your Desktop or Documents."); }
+        catch (IOException ex) { throw new LauncherError("Couldn't replace the launcher: " + ex.Message, "Close other copies and try again."); }
         finally
         {
             try { if (File.Exists(fresh)) File.Delete(fresh); } catch (Exception) { }

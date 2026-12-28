@@ -9,7 +9,7 @@ namespace SpotifyLauncher;
 public static class AppInfo
 {
     public const string Name = "Spotify Launcher";
-    public const string Version = "3.0";
+    public const string Version = "3.1";
 }
 
 /// <summary>Every path the launcher cares about.</summary>

@@ -1,8 +1,9 @@
-# Spotify Launcher 3.0 (C# / Avalonia)
+# Spotify / Spicetify Launcher (C# / Avalonia)
 
 A native Windows launcher for Spotify and Spicetify, written in C# on **Avalonia 11** (.NET 8). It launches plain Spotify or Spotify with Spicetify, checks that everything is healthy, repairs it when a Spotify update breaks it, keeps Spicetify up to date, and makes backups of your setup.
 
 > Unofficial project. Not affiliated with or endorsed by Spotify or the Spicetify team.
+> Vibecoded AI. Claude AI to be specific.
 
 ## Download
 
